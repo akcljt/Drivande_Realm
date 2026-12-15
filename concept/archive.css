@@ -1,0 +1,61 @@
+﻿#home:before{opacity:.075}
+#seal{translate:0 var(--drift,0px)}
+.intro{opacity:var(--fade,1)}
+section{--progress:1}
+section h2,section>small{display:block;opacity:min(1,calc(var(--progress)*3));translate:0 calc((1 - var(--progress))*45px)}
+#history{padding-block:15vh}
+.tabs{position:relative}
+.tabs:before{content:"";position:absolute;bottom:-1px;height:1px;width:calc(var(--progress)*100%);background:#efcc84;box-shadow:0 0 12px #ecb554}
+#atlas{background:radial-gradient(ellipse,#42331f,#101811 68%,#080e0c)}
+#map{position:relative;max-width:960px;margin:auto;box-shadow:0 25px 48px #000b;outline:1px solid #bd9e62;outline-offset:7px;scale:calc(.86 + var(--progress)*.14);rotate:calc((var(--progress) - 1)*3deg)}
+#map img{display:block;width:100%;filter:saturate(.52) brightness(.86)}
+#map:after{position:absolute;content:"";inset:0;pointer-events:none;box-shadow:inset 0 0 5vw #321b0be0,inset 0 0 1vw #251409;outline:3px double #39200da1;outline-offset:-12px;background:linear-gradient(90deg,transparent 49%,#48250024 50%,#ffe6ab24 50.2%,transparent 51%),radial-gradient(circle at var(--mx,50%) var(--my,50%),#ffe4a62e,transparent 34%)}
+#map button{position:absolute;translate:-50% -50%;z-index:1;background:#2b2316ed;color:#ffe9b8;white-space:nowrap;letter-spacing:.08em;font:small-caps clamp(11px,1.6vw,21px) Georgia;padding:.3em .65em;outline:1px solid #d1ab6e;outline-offset:-3px;box-shadow:0 3px 8px #30180677;transition:.3s}
+#map button:before{content:"";position:absolute;inset:-9px}
+#map button:hover,#map button[aria-pressed=true]{background:#173526;scale:1.09;color:#fff6d6;box-shadow:0 0 0 2px #392610,0 0 22px #fff5b7}
+#country img{filter:url(#ink) sepia(.6)}
+#people{background:radial-gradient(ellipse at 50% 60%,#283326,#090f0d 72%);overflow:hidden}
+#cabinet{
+ --wood:repeating-radial-gradient(ellipse 75% 5% at 28% 48%,#10050025,transparent 6px,#d1934c14 10px,transparent 15px),repeating-linear-gradient(#190b040d 0 1px,transparent 2px 5px),linear-gradient(95deg,#30170c,#754328 26%,#4a2817 62%,#6c3b21 85%,#30180d);
+ --brass:linear-gradient(165deg,#664019,#f0d191 14%,#8a5f2b 34%,#42270e 55%,#c89d54 80%,#563414);
+ max-width:780px;margin:80px auto 40px;padding:clamp(10px,2vw,24px);background:var(--wood);border:4px ridge #794827;box-shadow:0 38px 65px #000c,inset 0 0 20px #0009;perspective:1100px;
+}
+#drawer{position:relative;padding:70px 5% 0;background:linear-gradient(100deg,#140906 2%,#452718 5%,#100a06 6% 94%,#432717 95%,#170a04);box-shadow:inset 0 15px 32px black;transform:rotateX(9deg);transform-origin:center top}
+.file{display:block;position:relative;text-align:left;width:100%;height:150px;margin-bottom:-39px;border-radius:5px;padding:0 6% 63px;color:#322411;background:linear-gradient(174deg,#fff3cd44,transparent 30%,#301a07a3 82%),var(--paper);box-shadow:0 -1px #fdeaba,0 -5px #958566,0 -7px #e5d7b7,0 -9px #847352,0 -11px #d6c6a4,0 -21px 22px #160c07a8;transition:transform .38s}
+.file:nth-child(1){--paper:#c7a36c;--angle:-1deg}
+.file:nth-child(2){--paper:#a6a17a;--angle:1deg}
+.file:nth-child(3){--paper:#d1ae76;--angle:-.5deg}
+.file{rotate:var(--angle)}
+.file:before{content:attr(data-id);position:absolute;left:var(--x);bottom:99%;background:var(--paper);border-radius:8px 8px 0 0;padding:8px 0;width:27%;font:bold clamp(10px,1.3vw,14px) monospace;text-align:center;border-top:1px solid #fff3ca}
+.file strong{display:block;font:clamp(17px,2.2vw,27px) Georgia}
+.file span{display:block;margin-top:6px;text-transform:uppercase;font:11px monospace;letter-spacing:.14em}
+.file i{position:absolute;right:6%;top:18px;width:48px;height:48px;border:3px double #66251288;border-radius:50%;rotate:13deg;background:url('../src/assets/images/Realm_Logo.png') center/82% no-repeat;opacity:.72}
+.file:hover,.file:focus-visible{transform:translateY(-30px);color:#311b0b;text-shadow:none}
+#front{display:block;position:relative;width:119%;margin:-27px 0 0 -9.5%;height:146px;background:var(--wood);border:7px ridge #734527;box-shadow:0 -7px 16px #13070399,0 17px 22px #000a,inset 0 0 12px #1d0a05;outline:1px solid #301508;outline-offset:-14px;text-shadow:none}
+#front small{display:inline-block;color:#34200c;font-weight:bold;background:#d6bd8a;padding:4px 18px;border:6px solid;border-image:var(--brass) 6;box-shadow:0 3px 6px #100500}
+#front i{display:block;width:132px;height:32px;margin:14px auto 0;border-radius:55px 55px 5px 5px;background:radial-gradient(ellipse at bottom,#1a0e05 35%,#64421c 37%,#d9ae69 55%,#825422 66%,#3c220a 70%);box-shadow:0 7px 7px #130704,0 -1px #f5ce83;transition:.25s}
+#front:hover i{translate:0 -4px}
+#drawer.closed .file{visibility:hidden}
+#drawer.closed #front{translate:0 -235px}
+#drawer.closed{background:var(--wood)}
+dialog{box-shadow:6px 5px #998463,11px 10px #b7a582,0 30px 60px #0008;background:linear-gradient(115deg,#ead9b6,#c4af84)}
+@media(prefers-reduced-motion:no-preference){
+ dialog[open],article.reveal{animation:lift .55s both}
+ @keyframes lift{from{opacity:0;transform:translateY(30px) rotate(-2deg)}}
+ #drawer{clip-path:inset(-50px -20% calc((1 - var(--open,1))*68%) -20%);transition:clip-path .6s}
+ #front{translate:0 calc((var(--open,1) - 1)*365px);transition:translate .6s}
+ #drawer.closed{clip-path:none}
+}
+@media(max-width:600px){
+ #map button{letter-spacing:0;padding:5px 6px}
+ #map:after{outline-offset:-5px}
+ #drawer{transform:rotateX(5deg)}
+ .file i{width:32px;height:32px}
+ .file span{font-size:9px}
+ #cabinet{margin-top:44px}
+}
+#drawer:focus-within{--open:1}
+#drawer.closed #front{translate:0 -195px}
+#drawer.closed{box-shadow:inset 0 0 32px #150902}
+#country img{filter:invert(1) sepia(.6) brightness(1.6)}
+@media(max-height:600px){#drawer{--open:1}}

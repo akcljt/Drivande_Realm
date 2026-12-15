@@ -1,0 +1,9 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#50251b" stroke-width="2.8" stroke-linejoin="round">
+ <title>National Institute of Research</title>
+ <circle cx="60" cy="60" r="57"/>
+ <circle cx="60" cy="60" r="51" stroke-width="1.4"/>
+ <path d="M40 43 60 14l20 29M32 56 15 83l29-16M88 56l17 27-29-16M60 69v23M25 82q35 24 70 0" stroke-width="3"/>
+ <path d="M60 34Q62 49 73 51 62 53 60 68 58 53 47 51 58 49 60 34Z" fill="#50251b"/>
+ <path d="M31 80q14-1 29 8 15-9 29-8M60 75v12M23 38l9-6M97 38l-9-6"/>
+ <circle cx="60" cy="103" r="1.8"/>
+</svg>
