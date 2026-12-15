@@ -4,12 +4,12 @@
 'But now they stirred, incomprehensible, destroyers of mind.|可如今，祂们醒了。祂们不可名状，摧人心智。',
 'Our prized work and sanity evaporating away like early morning dew.|我们引以为傲的一切，连同理智，都如晨露般消散。',
 'What are we but pathetic creatures, clinging onto our Truth,|我们不过是可悲的生灵，死守着自己的真理，',
-'Begging to live on for one more millisecond?|乞求再苟活哪怕毫秒？']
+'Begging to live on for one more millisecond?|乞求再苟活哪怕毫秒。']
 export const events=[
 ['Before|灾前','The life before|灾前生活','Four thousand plus years of recorded history, many more lost to time. The best and the worst of mankind.|四千余年的有记载历史，以及被时间湮没的无数时间。人类的辉煌与堕落，皆在其中。'],
 ['Hour 0|零时','The stirring|苏醒','On September 23rd 4328 O.A./1 N.A., first "Vulpes" (then Unknowns) attack was recorded near the Tumbledown Forest of south Springfall.|旧历4328年/新历1年，九月二十三日，在春落共和国南部的倾覆林附近，首次记录到“Vulpes”（曾：Unknowns）袭击事件。'],
 ['Day 192|第一百九十二天','The breakdown|崩溃','Public suicide of Dr. Agneta Rehn. No one truly knows what happened.|阿格内塔·雷恩博士自杀生亡。没有人真正知道发生了什么。'],
-['Today|如今','Five notes, again|五音重现','An engineer traced the notes in a turbine fault. Across the sea, a scholar found the same sequence in a diagram of the Five Phases. Neither has heard the sixth.|工程师在涡轮故障中捕捉到了那五个音。海的另一边，学者在五行图中发现了同样的顺序。两人都没听见第六个音。']]
+['Today|如今','Almost Normal|正常吗','Survive, live on, even for just one more second.|活下去，哪怕是苟活，哪怕只多一秒。']]
 export const files=[
     ['Dr. Agneta Rehn|阿格内塔·雷恩博士','Personnel Documents|人事档案','“Mankind as we know it is doomed, doomed to fail!”|“我们所知的人类注定要灭亡，注定要泯灭！”','nir'],
     ['Dr. Casimir Nordqvist|卡曦米尔·诺德奎斯特博士','Personnel Documents|人事档案','Lead scientist at the National Institute of Research.|国家研究学院首席科学家。','nir'],

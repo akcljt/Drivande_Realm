@@ -1,4 +1,4 @@
-﻿:root{
+:root{
  --display:'Cinzel','Songti SC','SimSun',serif;
  --prose:'EB Garamond','Songti SC','SimSun',serif;
 }
@@ -82,7 +82,7 @@ main:after{background:radial-gradient(ellipse at 26% 37%,#45795d44,transparent 4
 @media(prefers-reduced-motion:reduce){.route circle{opacity:.4}}
 
 
-.brand .mark{filter:invert(1) sepia(.65) brightness(1.8)}
+.brand .mark{filter:url(#emblem) drop-shadow(0 0 .55px #ffedb1) drop-shadow(0 0 .5px #fce4a4);flex-shrink:0}
 #atlas h2{font-size:clamp(26px,6.7vw,66px)}
 
 #country button{transition:transform .25s}

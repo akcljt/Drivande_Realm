@@ -1,12 +1,13 @@
-﻿import {useContext,useState} from 'react'
+import {useContext,useEffect,useState} from 'react'
 import {Locale,useText} from '../locale'
-import {toggleSound} from '../sound'
+import {enableSound,toggleSound} from '../sound'
 import Mark from './Mark'
 
 const links={home:'Home|首页',history:'History|历史',atlas:'Countries|国度',people:'People|人物',organizations:'Organizations|组织'}
 
 export default function Navbar(){
- const [sound,setSound]=useState(false)
+ const [sound,setSound]=useState(true)
+ useEffect(enableSound,[])
  const {cn,toggleLanguage}=useContext(Locale),t=useText()
  const label=t(sound?'Sound on|声音开':'Sound off|声音关')
  return <header>

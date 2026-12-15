@@ -164,10 +164,19 @@
 .institute{width:clamp(36px,12%,47px)}
 .secret{top:14px;padding:2px 5px;border:3px double currentColor;color:#842c1f;
  font:bold clamp(10px,1.1vw,15px)/1 monospace;text-transform:uppercase;letter-spacing:.06em;rotate:-10deg}
-.document{padding-top:12px}
-.document .institute,.document .secret{position:static;float:left;margin:0 16px 10px 0}
-.document .institute{width:72px}
-.document p{clear:both}
+.archives dialog{width:500px;padding:34px clamp(16px,5vw,40px);text-align:center}
+.archives .dismiss{position:absolute;right:8px;top:6px;width:40px;line-height:40px}
+.document{display:grid;justify-items:center;gap:14px;line-height:1.35;overflow-wrap:anywhere}
+.document .institute,.document .secret{position:static;margin-bottom:4px}
+.document .institute{width:68px}
+.document .secret{margin-block:8px}
+.document h3,.record-type,.document p{text-wrap:balance;text-align:center}
+.document h3{font-size:clamp(22px,6vw,30px)}
+.document p{margin:4px 0 12px;line-height:1.45}
+.document .read{float:none;font:600 clamp(13px,3.6vw,16px) var(--display);color:#f2e1b9;background:#17352b;padding:13px 20px;outline:1px solid #bca374;outline-offset:-4px}
+.document .read:hover,.document .read:focus-visible{background:#285242;color:white}
+.document [role=status]{font-size:17px}
+.document [role=status]:empty{display:none}
 @media(max-width:520px),(min-width:851px) and (max-width:1030px){
  .folder .sheet strong{font-size:clamp(10px,3.2vw,13px);letter-spacing:-.03em}
  .folder .excerpt{font-size:14px}

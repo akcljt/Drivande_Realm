@@ -2,7 +2,7 @@
 import {files,organizations} from '../content'
 import {useText,reduced} from '../locale'
 import institute from '../assets/images/National_Institute_of_Research.svg'
-import {tone} from '../sound'
+import {playUnlock,tone} from '../sound'
 
 const collections=[
  {id:'people',title:'Personnel files|人物档案',code:'DR',records:files},
@@ -37,6 +37,8 @@ export default function Archives(){
  const stamp=useStamp(),t=useText(),dialog=useRef(null)
  const [states,setStates]=useState(['closed','closed'])
  const [selected,setSelected]=useState(null)
+ const [requested,setRequested]=useState(false)
+ const restricted=selected?.record[2].startsWith('[Requires ')
  const timers=useRef([])
  useEffect(()=>{
   const pending=timers.current
@@ -53,11 +55,9 @@ export default function Archives(){
    tone(64,.25,.13,'sine',.52)
    return
   }
-  if(reduced){change(index,'open');tone(520);return}
+  playUnlock(reduced)
+  if(reduced){change(index,'open');return}
   change(index,'unlocking')
-  tone(1180,.12,.06,'triangle',.36)
-  tone(620,.14,.09,'triangle',.75)
-  tone(178,.2,.15,'triangle',.82)
   timers.current[index]=setTimeout(()=>{
    change(index,'open')
    tone(123,.55,.14,'triangle')
@@ -66,6 +66,7 @@ export default function Archives(){
  }
  function inspect(record,number,code){
   tone(110,.3,.08,'triangle')
+  setRequested(false)
   setSelected({record,number,code})
   dialog.current.showModal()
  }
@@ -97,9 +98,18 @@ export default function Archives(){
      </div>
     </div>)}
   </div>
-  <dialog ref={dialog} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
-   <button aria-label={t('Close|关闭')} onClick={()=>dialog.current.close()}>×</button>
-   {selected&&<div className="document">{stamp(selected.record,selected.code)}{selected.number} · {t(selected.record[1])}<h3>{t(selected.record[0])}</h3><p>{t(selected.record[2])}</p></div>}
+  <dialog ref={dialog} aria-labelledby="record-title" onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
+   <button className="dismiss" aria-label={t('Close|关闭')} onClick={()=>dialog.current.close()}>×</button>
+   {selected&&<div className="document">
+    {stamp(selected.record,selected.code)}
+    <div className="record-type">{selected.number} · {t(selected.record[1])}</div>
+    <h3 id="record-title">{t(selected.record[0])}</h3>
+    <p>{t(selected.record[2])}</p>
+    <button className="read" onClick={()=>{setRequested(true);tone(245,.32)}}>
+     {t(restricted?'I have the Clearance|我拥有所需权限':'Read|查阅')}
+    </button>
+    <div role="status">{requested&&t(restricted?'Clearance verification is unavailable.|暂时无法核验权限。':'The full documents are not yet available.|完整文件尚未开放。')}</div>
+   </div>}
   </dialog>
  </section>
 }
