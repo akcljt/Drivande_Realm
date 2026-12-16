@@ -1,9 +1,12 @@
-﻿import {useEffect,useState,useRef,useContext} from 'react'
-import {Locale,useText,reduced} from '../locale'
+﻿import {useEffect,useState,useRef,useLayoutEffect} from 'react'
+import {useText,reduced} from '../locale'
 import {words} from '../content'
-import {signal,tone} from '../sound'
+import {revealInk} from '../ink'
+import {signal} from '../sound'
 import {particles} from '../particles'
 import Mark from './Mark'
+
+const QUOTE_PAUSE_MS = 1000 // Pause after each handwritten quote, in milliseconds.
 
 function Rings(){
  return <svg viewBox="0 0 600 600" fill="none" stroke="#dbc183" aria-hidden="true">
@@ -21,33 +24,26 @@ function Rings(){
 }
 
 export default function Hero(){
- const home=useRef(null),{cn}=useContext(Locale),t=useText()
+ const home=useRef(null),writing=useRef(null),t=useText()
  const [awake,setAwake]=useState(false),[line,setLine]=useState(0)
- const [length,setLength]=useState(0),[restart,replay]=useState(0)
+ const [restart,replay]=useState(0)
  const quote=t(awake?'Do you fear Them? No, you should embrace them with open arms. They are the Truth!|你害怕祂们吗？不，你应该欢迎祂们。祂们才是真理！':words[line])
  useEffect(()=>{
   if(!reduced)return particles(home.current,awake)
  },[awake])
- useEffect(()=>{
+ useLayoutEffect(()=>{
   if(reduced)return
-  let k=0,timer
-  function type(){
-   setLength(++k)
-   if(k<quote.length){
-    if(k%3===0&&scrollY<innerHeight)tone(650+Math.random()*250,.04,.024,'triangle')
-    timer=setTimeout(type,cn?92:46)
-   }else if(!awake&&line<words.length-1)timer=setTimeout(()=>setLine(line+1),3200)
-  }
-  type()
-  return ()=>clearTimeout(timer)
- },[quote,cn,line,awake,restart])
+  return revealInk(writing.current.firstElementChild,QUOTE_PAUSE_MS,()=>{
+   if(!awake&&line<words.length-1)setLine(line+1)
+  })
+ },[quote,line,awake,restart])
  function toggle(){setAwake(!awake);signal(!awake)}
  return <div id="home" ref={home}>
   <canvas aria-hidden="true"/>
   <div className="intro">
    <small>{t('The surviving archives|幸存档案')}</small>
    <h1>Drivande <span>Realm</span></h1>
-   <div className="transmission"><button id="quote" aria-label={quote} onClick={()=>awake?toggle():setLine((line+1)%words.length)}>{reduced?quote:quote.slice(0,length)}</button></div>
+   <div className="transmission"><button id="quote" ref={writing} onClick={()=>awake?toggle():setLine((line+1)%words.length)}><span>{quote}</span></button></div>
    <small id="credit"><span>{awake?'— ▓▓▓▓▓▓':'— Dr. Agneta Rehn'}</span><span>{awake?'??':'0'+(line+1)} / 06</span>
     <button aria-label={t('Replay|重播')} onClick={()=>{setAwake(false);setLine(0);replay(restart+1)}}>↻</button>
    </small>

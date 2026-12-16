@@ -100,11 +100,11 @@
  font:italic 16px/1.18 var(--prose);margin-top:9px;padding-top:8px;border-top:1px solid #39473359;
  opacity:0;transition:opacity .18s
 }
-.folder:is(:hover,:focus-visible:not(.box:hover *)){--shift:-66px;color:#172b20;text-shadow:none}
-.folder:is(:hover,:focus-visible:not(.box:hover *)) .excerpt{opacity:1;transition-delay:.09s}
-.folder:is(:hover,:focus-visible:not(.box:hover *)) .tab{background:#233d31;color:#efddb3}
-.folder:has(~ .folder:hover),.box:not(:hover) .folder:has(~ .folder:focus-visible){--shift:34px}
-.folder:is(:hover,:focus-visible:not(.box:hover *))~.folder{--shift:-66px}
+.folder:hover{--shift:-66px;color:#172b20;text-shadow:none}
+.folder:hover .excerpt{opacity:1;transition-delay:.09s}
+.folder:hover .tab{background:#233d31;color:#efddb3}
+.folder:has(~ .folder:hover){--shift:34px}
+.folder:hover~.folder{--shift:-66px}
 @media(max-width:850px){
  .cabinets{grid-template-columns:1fr;max-width:520px;gap:80px}
 }
@@ -183,6 +183,7 @@
  .folder .secret{font-size:9px;padding-inline:3px}
  .folder .institute{width:32px}
 }
+
 
 
 

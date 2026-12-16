@@ -2,7 +2,8 @@
 import {files,organizations} from '../content'
 import {useText,reduced} from '../locale'
 import institute from '../assets/images/National_Institute_of_Research.svg'
-import {playUnlock,tone} from '../sound'
+import {playDrawerSlide,playUnlock,playMapOpen,tone} from '../sound'
+import Corruption from './Corruption'
 
 const collections=[
  {id:'people',title:'Personnel files|人物档案',code:'DR',records:files},
@@ -35,7 +36,7 @@ function Key(){
 
 export default function Archives(){
  const stamp=useStamp(),t=useText(),dialog=useRef(null)
- const [states,setStates]=useState(['closed','closed'])
+ const [states,setStates]=useState(()=>[location.hash==='#people'?'open':'closed','closed'])
  const [selected,setSelected]=useState(null)
  const [requested,setRequested]=useState(false)
  const restricted=selected?.record[2].startsWith('[Requires ')
@@ -51,18 +52,16 @@ export default function Archives(){
   if(states[index]==='unlocking')return
   if(states[index]==='open'){
    change(index,'closed')
-   tone(86,.45,.14,'triangle')
-   tone(64,.25,.13,'sine',.52)
+   clearTimeout(timers.current[index])
+   playDrawerSlide()
    return
   }
   playUnlock(reduced)
-  if(reduced){change(index,'open');return}
-  change(index,'unlocking')
+  change(index,reduced?'open':'unlocking')
   timers.current[index]=setTimeout(()=>{
-   change(index,'open')
-   tone(123,.55,.14,'triangle')
-   tone(64,.25,.13,'sine',.52)
-  },1150)
+   if(!reduced)change(index,'open')
+   playDrawerSlide()
+  },reduced?1040:1150)
  }
  function inspect(record,number,code){
   tone(110,.3,.08,'triangle')
@@ -81,9 +80,11 @@ export default function Archives(){
        <div className="tray" aria-hidden="true"/>
        {records.map((record,i)=>{
         const number=code+' — 00'+(i+1)
-        return <button key={number} className="folder" disabled={states[index]!=='open'} style={{'--i':records.length-1-i}} onClick={()=>inspect(record,number,code)}>
+        const cult=record[3]==='cult'
+        return <button key={number} className={cult?'folder cult':'folder'} disabled={states[index]!=='open'} style={{'--i':records.length-1-i}} onClick={()=>inspect(record,number,code)}>
          <span className="sheet"><span className="tab">{number}</span>
-         <strong>{t(record[0])}</strong><span>{t(record[1])}</span>{stamp(record,code)}<span className="excerpt">{t(record[2])}</span></span>
+         <strong>{t(record[0])}</strong><span>{t(record[1])}</span>{stamp(record,code)}<span className="excerpt">{t(record[2])}</span>
+         {cult&&<Corruption/>}</span>
         </button>
        })}
        <button className="front" aria-label={t(title)} aria-expanded={states[index]==='open'} aria-busy={states[index]==='unlocking'} onClick={()=>toggle(index)}>
@@ -98,14 +99,21 @@ export default function Archives(){
      </div>
     </div>)}
   </div>
-  <dialog ref={dialog} aria-labelledby="record-title" onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
+  <dialog className={selected?.record[3]==='cult'?'infected':''} ref={dialog} aria-labelledby="record-title" onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
    <button className="dismiss" aria-label={t('Close|关闭')} onClick={()=>dialog.current.close()}>×</button>
    {selected&&<div className="document">
+    {selected.record[3]==='cult'&&<Corruption/>}
     {stamp(selected.record,selected.code)}
     <div className="record-type">{selected.number} · {t(selected.record[1])}</div>
     <h3 id="record-title">{t(selected.record[0])}</h3>
     <p>{t(selected.record[2])}</p>
-    <button className="read" onClick={()=>{setRequested(true);tone(245,.32)}}>
+    <button className="read" onClick={()=>{
+     if(selected.record[4]==='agneta-rehn'){
+      dialog.current.close()
+      playMapOpen()
+      location.hash='person/agneta-rehn'
+     }else{setRequested(true);tone(245,.32)}
+    }}>
      {t(restricted?'I have the Clearance|我拥有所需权限':'Read|查阅')}
     </button>
     <div role="status">{requested&&t(restricted?'Clearance verification is unavailable.|暂时无法核验权限。':'The full documents are not yet available.|完整文件尚未开放。')}</div>

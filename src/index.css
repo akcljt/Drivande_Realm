@@ -24,7 +24,6 @@ small,.label{color:var(--gold)}
 h1{font:normal clamp(54px,7.5vw,145px)/1.02 Georgia;margin:32px 0;color:#e6f0dc;text-shadow:0 4px 25px #0008}
 h1 span{display:block;color:var(--mint)}
 #quote{display:block;text-align:left;max-width:420px;font:italic clamp(18px,1.55vw,26px)/1.5 Georgia;vertical-align:top;color:#e1ecdd}
-#quote:after{content:'│';color:var(--mint);animation:wave .65s infinite alternate;display:inline-block}
 #credit{display:flex;gap:18px;align-items:center;margin:14px 0 36px;font-size:10px}
 #credit button{font-size:20px}
 .action{display:inline-flex;align-items:center;gap:32px;padding:15px 25px;border:1px solid var(--gold);background:#daba800c;color:#f1d6a2;outline:1px solid #daba8033;outline-offset:4px;transition:.3s}

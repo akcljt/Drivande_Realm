@@ -8,7 +8,14 @@ h1{font-size:min(6.65vw,135px);font-variant:normal;line-height:1.08;letter-spaci
 h1 span{letter-spacing:.065em}
 h2{letter-spacing:-.03em;font-size:clamp(36px,4.45vw,78px)}
 small,nav,.action,.label,.tabs button,#controls{font-weight:600;letter-spacing:.13em}
-#quote{font:italic clamp(21px,1.85vw,31px)/1.35 var(--prose)}
+@font-face{
+ font-family:Manuscript;
+ src:url('./assets/font/Italian_Cursive.TTF') format('truetype');
+ font-display:swap;
+}
+#quote{width:100%;font:clamp(26px,2.25vw,34px)/1.23 Manuscript,var(--prose)}
+#quote span{display:block}
+#quote:lang(zh-CN){font:clamp(20px,1.7vw,28px)/1.55 KaiTi,STKaiti,'Kaiti SC',var(--prose)}
 .transmission{min-height:clamp(90px,7.6vw,140px)}
 .folder strong{font-size:clamp(14px,1.38vw,21px);font-weight:600;letter-spacing:0}
 :lang(zh-CN) article{font-size:17px;line-height:2}

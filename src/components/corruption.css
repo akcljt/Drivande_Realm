@@ -1,0 +1,34 @@
+﻿/* All effects stay inside the marked record and ignore pointer events. */
+.folder.cult{--stock:#243b2a;color:#dcf3c2}
+.cult .sheet,.archives dialog.infected{
+ background:
+  radial-gradient(ellipse at 102% 0,#55974f99,transparent 29%),
+  radial-gradient(ellipse at 4% 12%,#40633380,transparent 48%),
+  linear-gradient(113deg,#081913ea,#1a3024ed 56%,#0d1913e8),
+  url('../assets/images/pulp.svg'),#95b783;
+ border-color:#658850
+}
+.cult .sheet{
+ color:#d4e9be;box-shadow:inset 0 0 16px #0009,0 -2px #0c1d15,0 -4px #667557,0 -10px 13px #07140870
+}
+.cult strong{color:#dcffae;text-shadow:-1px 1px #325b41,1px -1px #69914677}
+.cult .sheet .tab{color:#c5e9a6;box-shadow:inset 0 1px #a3bd77;background:#203626}
+.cult .excerpt{color:#e1ebcc;border-color:#aed48e66}
+.cult .secret,.infected .secret{mix-blend-mode:normal;color:#cbef99;opacity:.88}
+.cult:is(:hover,:focus-visible) .sheet{box-shadow:inset 0 0 28px #43662080,0 -2px #94d279,0 -5px 21px #81ef5766}
+.cult:is(:hover,:focus-visible) strong{animation:ink-slip 3s infinite}
+@keyframes ink-slip{
+ 0%,58%,66%,100%{text-shadow:0 0 9px #b6ff5680}
+ 60%,64%{text-shadow:2px -1px #59ff90aa,-2px 1px #769741aa}
+}
+canvas.corruption{
+ position:absolute;inset:-120px auto auto -110px;width:calc(100% + 220px);height:calc(100% + 170px);
+ pointer-events:none;opacity:0;transition:opacity .3s;filter:drop-shadow(1px 4px 3px #020508aa)
+}
+.cult:is(:hover,:focus-visible) .corruption,.infected[open] .corruption{opacity:1}
+.infected .document{color:#dfedcc}
+.infected #record-title{color:#b8eb94}
+.infected .dismiss,.infected .dismiss:hover{color:#def7ba;z-index:1}
+.infected .document>:not(canvas){position:relative}
+.archives dialog.infected{padding-inline:clamp(36px,9vw,48px)}
+.infected canvas.corruption{inset:0;width:100%;height:100%}
